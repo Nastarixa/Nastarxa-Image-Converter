@@ -4,6 +4,7 @@
 
 Convert, repack, and (optionally) RGB→CMYK-convert large image collections with a lightweight AutoHotkey v2 desktop GUI.
 
+![Version](https://img.shields.io/badge/version-v1.0.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![Language](https://img.shields.io/badge/language-AutoHotkey_v2-green)
 ![Backend](https://img.shields.io/badge/backend-ImageMagick_7-orange)
@@ -68,6 +69,7 @@ Convert, repack, and (optionally) RGB→CMYK-convert large image collections wit
 - [AutoHotkey v2](https://www.autohotkey.com/) to run the `.ahk` script
 - [ImageMagick 7](https://imagemagick.org/script/download.php) installed (the app looks for `magick.exe` in common install locations / `PATH`)
 - [Ghostscript](https://ghostscript.com/releases/gsdnld.html) **only if you need to read/render PDF input** (PDF output does not require it)
+- *(Optional)* A CMYK ICC profile (`.icc`/`.icm`) for color-managed RGB→CMYK conversion. Not required — the app auto-discovers installed profiles (or you can browse to one); if none is available, it falls back to plain `-colorspace CMYK`.
 
 > The app uses `magick.exe` directly (no `cmd.exe` shell). ANSI `.exe` builds are not supported.
 
@@ -93,21 +95,9 @@ Convert, repack, and (optionally) RGB→CMYK-convert large image collections wit
 
 ---
 
-## Build a Standalone EXE
+## Version
 
-The project includes `Image-Convert.ico` (used by the running app for window/taskbar/tray icons).
-
-To build a standalone `.exe` with the icon embedded:
-
-- Double-click **`Compile.bat`** (uses Ahk2Exe), or run manually:
-  ```bat
-  "C:\Program Files\AutoHotkey\Compiler\Ahk2Exe.exe" ^
-    /in "Nastarxa Image Converter.ahk" ^
-    /out "Nastarxa Image Converter.exe" ^
-    /icon "Image-Convert.ico"
-  ```
-
-`Compile.bat` outputs `Nastarxa Image Converter.exe` in the project folder.
+- **v1.0.0** - Initial GitHub release.
 
 ---
 
