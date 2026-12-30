@@ -1,4 +1,4 @@
-﻿# Nastarxa Image Converter
+# Nastarxa Image Converter
 
 > Fast batch image conversion for Windows, powered by ImageMagick 7.
 
@@ -38,8 +38,10 @@ Convert, repack, and (optionally) RGB→CMYK-convert large image collections wit
 - Optional **Convert color to CMYK** using a selected CMYK ICC profile.
   - Converts RGB via sRGB with Perceptual intent (`-profile <sRGB.icc> -intent Perceptual -profile <CMYK.icc>`).
   - Sets `-type ColorSeparation` on formats that support CMYK.
-  - Auto-discovers CMYK `.icc`/`.icm` profiles (or choose your own with **Browse…**).
+  - Auto-discovers CMYK `.icc`/`.icm` profiles (or choose your own with **Browse...**).
   - Falls back to `-colorspace CMYK` if no ICC profile is selected.
+  - **No CMYK ICC profile needs to be bundled with this repo.** The app uses profiles already installed on your system (common Windows/Adobe/Affinity ICC locations), or you can select any custom `.icc`/`.icm` file. If no profile is selected/found, it falls back to plain `-colorspace CMYK`.
+  - For ICC-based conversion, the app uses ImageMagick's bundled `sRGB.icc` when available, or Windows' `sRGB Color Space Profile.icm`.
 - Already-CMYK inputs pass through with their ink channels untouched (unless Enchant is on); Gray inputs are normalized via sRGB before CMYK.
 - Non-CMYK output formats (such as PNG/WebP) cannot store true CMYK. If CMYK is enabled for an unsupported format, the app warns first; continuing records the real `format:colorspace` in results instead of silently pretending it is CMYK.
 - After conversion the app verifies the real output with `magick identify -format "%m %[colorspace]"` (when readable).
